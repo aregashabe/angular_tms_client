@@ -1,0 +1,67 @@
+<h2>Course Enrollment</h2>
+@if (submitted()) {
+<div class="success">
+Enrollment submitted. Check the console for the payload.
+</div>
+} @else {
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+<label for="studentId">Student ID</label>
+
+<input
+id="studentId"
+formControlName="studentId"
+placeholder="e.g. STU-1234"
+/>
+<br>
+<br>
+@if (form.controls.studentId.touched && form.controls.studentId.invalid) {
+<span class="error">Enter a valid Student ID (format: STU-0000)</span>
+}
+<label for="courseId">Course ID</label>
+<input
+id="courseId"
+formControlName="courseId"
+placeholder="e.g. 1 (TMS course primary key)"
+/>
+<br>
+<br>
+@if (form.controls.courseId.touched && form.controls.courseId.invalid)
+{
+<span class="error">Course ID is required</span>
+}
+<!-- <label for="term">Term</label>
+<input id="term" formControlName="term" />
+<br>
+<br> -->
+<!-- <label for="notes">Notes (optional)</label>
+<textarea id="notes" formControlName="notes"></textarea> -->
+<h3>Backup Courses</h3>
+<!-- $index is a built-in variable inside @for loops the current pos
+ition (0, 1, 2...)-->
+@for (backup of backups.controls; track $index) {
+<div class="backup-row">
+<!-- [formControl]="backup" connects this input to the specific For
+mControl object.-->
+<!-- This is different from formControlName formControlName looks
+up by string name,-->
+<!-- while [formControl] binds directly to the control object in th
+e array.-->
+<input
+[formControl]="backup"
+[placeholder]="'Backup course ' + ($index + 1)"
+/>
+<!-- type="button" prevents this from submitting the form.-->
+<!-- Without type="button", any <button> inside a <form> defaults t
+o type="submit".-->
+<button type="button" (click)="removeBackup($index)">Remove</button>
+</div>
+}
+<button type="button" (click)="addBackup()">Add Backup Course</button>
+<hr />
+
+<button type="submit" [disabled]="form.invalid">
+    Confirm Enrollment
+    </button>
+</form>
+}
