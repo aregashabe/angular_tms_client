@@ -6,6 +6,10 @@
 Register for a Class (+3 credits)
 </button>
 <h2>Course Catalog</h2>
+<p>
+    Pending Enrollments:
+    <strong>{{ store.pendingCount() }}</strong>
+  </p>
 @if (coursesResource.isLoading()) {
 <div class="spinner">Fetching courses from the server...</div>
 }
@@ -30,4 +34,5 @@ Last enrollment request: <strong>{{ picked.title }}</strong> ({{ picked.code
 }})
 </p>
 }
+ 
 </div>

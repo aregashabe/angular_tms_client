@@ -1,7 +1,7 @@
 export interface Enrollment {
 id: number;
 studentId: number;
-// studentName: string;
+studentName: string;
 courseCode: string;
 courseTitle: string;
 courseId: number;
