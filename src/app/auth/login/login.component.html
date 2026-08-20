@@ -1,0 +1,56 @@
+<div class="login-container">
+  <div class="login-card">
+
+    <h1>Login</h1>
+    <p class="subtitle">Sign in to your TMS account</p>
+
+    <form (ngSubmit)="login()">
+
+      <div class="form-group">
+        <label for="username">Username</label>
+
+        <input
+          id="username"
+          name="username"
+          type="text"
+          [(ngModel)]="username"
+          placeholder="Enter your username"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+
+        <input
+          id="password"
+          name="password"
+          type="password"
+          [(ngModel)]="password"
+          placeholder="Enter your password"
+          required
+        />
+      </div>
+
+      @if (errorMessage()) {
+        <div class="error">
+          {{ errorMessage() }}
+        </div>
+      }
+
+      <button
+        type="submit"
+        [disabled]="isLoading() || !username || !password">
+
+        @if (isLoading()) {
+          Logging in...
+        } @else {
+          Login
+        }
+
+      </button>
+
+    </form>
+
+  </div>
+</div>

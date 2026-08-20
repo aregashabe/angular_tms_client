@@ -15,6 +15,7 @@ import { rxMethod } from '@ngrx/signals/rxjs-interop';
 import { pipe, concatMap, tap, catchError, EMPTY } from 'rxjs';
 import { EnrollmentService } from '../services/enrollment.service';
 import { Enrollment } from '../models/enrollment.model';
+import { LiveSyncService } from '../services/live-sync.service';
 export const EnrollmentStore = signalStore(
 { providedIn: 'root' },
 withState({ isLoading: false, error: null as string | null }),
@@ -24,7 +25,20 @@ pendingCount: computed(
 () => store.entities().filter(e => e.status === 'Pending').length
 ),
 })),
-withMethods((store, api = inject(EnrollmentService)) => ({
+withMethods((store, api = inject(EnrollmentService),sync = inject(LiveSyncService)) => ({
+  listenForLiveUpdates: rxMethod<void>(
+    pipe(
+      tap(() => {
+        sync.connect();
+        sync.events$.subscribe(event => {
+          patchState(store, updateEntity({
+            id: event.id,
+            changes: { status: event.status }
+          }));
+        });
+      })
+    )
+  ),
 loadEnrollments: rxMethod<void>(
 pipe(
 tap(() => patchState(store, { isLoading: true, error: null })),

@@ -24,6 +24,15 @@ loadComponent: () => import('./features/enrollment-form/enrollment-form.componen
 path: 'enrollments',
 loadComponent: () => import('./features/enrollment-list/enrollment-list.component')
 .then(m => m.EnrollmentListComponent)
+},{
+path: 'login',
+loadComponent: () => import('./auth/login/login.component').then(m => m.LoginComponent)
+},
+{
+path: 'grade-submission',
+loadComponent: () =>
+import('./features/grade-submission/grade-submission.component')
+.then(m => m.GradeSubmissionComponent)
 }
 
 ];
