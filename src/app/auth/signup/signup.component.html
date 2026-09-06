@@ -1,0 +1,19 @@
+
+<form [formGroup]="credencial" (ngSubmit)="signup()">
+
+  <label>Email</label>
+  <input type="email" formControlName="email">
+  <label>Password</label>
+  <input type="password" formControlName="password">
+  <label>First Name</label>
+  <input type="text" formControlName="firstName">
+  <label>Last Name</label>
+  <input type="text" formControlName="lastName">
+
+  <label>Role</label>
+  <input type="text" formControlName="role">
+
+  <button type="submit">Signup</button>
+
+</form>
+

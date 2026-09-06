@@ -13,7 +13,7 @@
           id="username"
           name="username"
           type="text"
-          [(ngModel)]="username"
+          [(ngModel)]="email"
           placeholder="Enter your username"
           required
         />
@@ -40,7 +40,7 @@
 
       <button
         type="submit"
-        [disabled]="isLoading() || !username || !password">
+        [disabled]="isLoading() || !email || !password">
 
         @if (isLoading()) {
           Logging in...
